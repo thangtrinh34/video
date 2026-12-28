@@ -95,12 +95,12 @@ Mở địa chỉ, nhập mật khẩu là dùng được. Từ đó, mỗi lầ
 
 ### Bước 6. Thay thương hiệu
 
-Bản này đang mang tên Du Học Hải Dương và Bùi Văn Bắc. Trước khi đăng video của bạn, hãy thay:
+Bản này đã được gỡ hết tên, logo và số điện thoại cá nhân, không còn mang thương hiệu của ai. Nếu muốn dùng thương hiệu của riêng bạn, hãy thay:
 
-- **Logo:** `engine/assets/logo.png`
-- **Bàn tay cầm bút có chữ:** `engine/assets/hand.png` và `hand_to.png`
-- **Số điện thoại mặc định:** dòng `DEFAULT_PHONE` trong `engine/lam_video.py`, và các chỗ có `Hotline/Zalo` trong `web/src/page.html`
-- **Tên kênh:** dòng `PH_BRAND` trong `web/src/worker.js`; tìm chữ `Bùi Văn Bắc` trong `web/src/ke_chuyen.html` và `ke_chuyen/may_dien.js`
+- **Logo:** đã xóa `engine/assets/logo.png` (không còn logo mặc định; muốn dùng logo riêng thì thêm file này)
+- **Bàn tay cầm bút có chữ:** đã xóa `engine/assets/hand.png` và `hand_to.png` (video vẫn dựng được, chỉ không còn hình bàn tay)
+- **Số điện thoại mặc định:** dòng `DEFAULT_PHONE` trong `engine/lam_video.py` đã để trống; ô Hotline trên web mặc định trống
+- **Tên kênh:** dòng `PH_BRAND` trong `web/src/worker.js` chỉ còn "CHUYỆN DU HỌC" (tên chủ đề chung); không còn tên người hay tên kênh riêng
 
 ## Cách dùng
 
@@ -132,7 +132,7 @@ Kịch bản mẫu nằm ở `anime/mau/`, `tong_tai/phim/`, `ke_chuyen/MAU_*.tx
 Dành cho người muốn sửa máy dựng. Cần Python 3.12, `ffmpeg` và Google Chrome.
 
 ```bash
-git clone https://github.com/kenhgt247/video.git
+git clone https://github.com/thangtrinh34/video.git
 cd video
 pip install -r requirements.txt -r ke_chuyen/requirements.txt
 playwright install chromium
@@ -233,7 +233,7 @@ Câu mở đầu bạn có thể gửi cho AI:
 Tôi muốn làm phần mềm biến kịch bản chữ thành video hoạt hình khung dọc 1080x1920.
 Tôi không biết lập trình. Hãy làm từng bước nhỏ, mỗi bước cho tôi xem được hình hoặc video.
 Bước đầu: vẽ bằng code một căn phòng và một nhân vật, nhân vật vẫy tay trong 10 giây.
-Hãy tham khảo cách chia thư mục của kho https://github.com/kenhgt247/video, thư mục anime.
+Hãy tham khảo cách chia thư mục của kho https://github.com/thangtrinh34/video, thư mục anime.
 ```
 
 ## Lỗi hay gặp
@@ -256,4 +256,4 @@ Hãy tham khảo cách chia thư mục của kho https://github.com/kenhgt247/vi
 
 Bạn có thể chép kho về để học và dùng thử cho riêng mình. Kho chưa gắn giấy phép mã nguồn mở, nên nếu muốn dùng mã hoặc hình để kinh doanh hay phát hành lại, hãy mở một **Issue** để hỏi trước.
 
-Khi đăng video của bạn, hãy thay tên và logo Du Học Hải Dương, Bùi Văn Bắc bằng của bạn (xem Bước 6).
+Khi đăng video của bạn, đã không còn tên, logo hay số điện thoại cá nhân nào (xem Bước 6).

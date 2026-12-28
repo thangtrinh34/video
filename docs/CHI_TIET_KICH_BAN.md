@@ -17,7 +17,7 @@ Có TOPIK cấp bốn, sắp không cần chứng minh tài chính khi xin visa 
 Một: người có TOPIK cấp bốn được miễn chứng minh tài chính khi xin visa du học.
 
 Bạn có TOPIK cấp mấy? | Comment hoặc inbox nhé! @logo
-Bạn đang có TOPIK cấp mấy? Comment nhé, hoặc inbox Du Học Hải Dương để được tư vấn lộ trình.
+Bạn đang có TOPIK cấp mấy? Comment nhé, hoặc inbox  để được tư vấn lộ trình.
 ```
 
 - Dòng đầu của Ô: chữ viết lên bảng, `chữ to | chữ nhỏ`. Chữ to tối đa khoảng 18 ký tự.
@@ -29,7 +29,7 @@ Bạn đang có TOPIK cấp mấy? Comment nhé, hoặc inbox Du Học Hải Dư
 
 **Nội dung chuẩn quyết định video đẹp.** Trên trang web có nút "Chép câu lệnh" để nhờ ChatGPT / Gemini viết kịch bản đúng định dạng, chỉ dùng thông tin chính thức và có ghi nguồn.
 
-## Kể chuyện – phim người que (kênh Bùi Văn Bắc · Chuyện du học)
+## Kể chuyện – phim người que (kênh Chuyện du học)
 
 Trang riêng: `/ke-chuyen`. Dán kịch bản, xem trước ngay trên máy, bấm **Tạo video có giọng đọc**.
 

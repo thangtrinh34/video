@@ -28,7 +28,7 @@ SCX, SCY = 540, 830                       # tâm vùng nội dung trên màn hì
 SUB_Y = 1440
 VIEW0, VIEW1 = 300, 1372                   # phần bảng không bị dải tên phim và phụ đề che
 PER_CHAPTER = 8                           # tối đa số ô nội dung trên một bảng
-DEFAULT_PHONE = 'Hotline/Zalo: 0912 434 666'
+DEFAULT_PHONE = ''
 GAP = 0.32                                # nghỉ giữa các ô
 OVERVIEW = 1.15                           # lùi máy xem toàn cảnh cuối chương (ngắn + có tiếng vút để không bị hẫng)
 LEAD = 0.25
@@ -165,7 +165,7 @@ def over(dst, src, x, y, mult=1.0):
 
 
 def load_hand(name):
-    im = np.asarray(Image.open(A + name + '.png').convert('RGBA')).copy()
+    im = np.asarray(Image.open(A + name + '.png').convert('RGBA')).copy() if os.path.exists(A + name + '.png') else np.zeros((1, 1, 4), np.uint8)
     tip = json.load(open(A + name + '.json'))['tip']
     sh = np.zeros_like(im); sh[:, :, :3] = (30, 28, 26)
     sh[:, :, 3] = cv2.GaussianBlur((im[:, :, 3] * 0.22).astype(np.uint8), (0, 0), 7)
@@ -346,7 +346,7 @@ def photo_items(path, k=0):
 
 
 def logo_items():
-    lg = Image.open(A + 'logo.png').convert('RGBA'); lg.thumbnail((520, 500))
+    lg = Image.open(A + 'logo.png').convert('RGBA') if os.path.exists(A + 'logo.png') else Image.new('RGBA', (520, 500), (0, 0, 0, 0)); lg.thumbnail((520, 500))
     a = np.asarray(lg).copy()
     cm = a[:, :, 3] > 30
     res = stroke.brush(a, cm)
@@ -744,8 +744,8 @@ def top_band():
     al = np.ones(300, np.float32); al[230:] = np.linspace(1, 0, 70)
     band[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
     im = Image.fromarray(band)
-    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((240, 122))
-    im.alpha_composite(logo, (64, 140))
+    logo = Image.open(A + 'logo.png').convert('RGBA') if os.path.exists(A + 'logo.png') else None; logo.thumbnail((240, 122)) if logo else None
+    im.alpha_composite(logo, (64, 140)) if logo else None
     d = ImageDraw.Draw(im); f = F(34, 'Bold'); t = 'CHUYỆN DU HỌC'; tw = d.textlength(t, font=f)
     d.rounded_rectangle((W - 170 - tw - 60, 164, W - 170, 226), radius=31, fill=BLUE)
     d.text((W - 170 - tw - 30, 172), t, font=f, fill='white')
@@ -965,8 +965,8 @@ def make_cover(b, title, outpath):
     al = np.zeros(H, np.float32); al[1440:1700] = np.linspace(0, 0.78, 260); al[1700:] = 0.78
     g[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
     im.alpha_composite(Image.fromarray(g))
-    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((170, 150))
-    im.alpha_composite(logo, (W - logo.width - 60, 1500))
+    logo = Image.open(A + 'logo.png').convert('RGBA') if os.path.exists(A + 'logo.png') else None; logo.thumbnail((170, 150)) if logo else None
+    im.alpha_composite(logo, (W - logo.width - 60, 1500)) if logo else None
     im.convert('RGB').save(outpath, quality=92)
     return outpath
 
@@ -1056,11 +1056,11 @@ def make(job, outdir):
     blocks = [b for b in d['blocks'] if b['say'] or b['big']]
     if not blocks:
         raise RuntimeError('Kịch bản trống.')
-    if not any(b['cta'] for b in blocks):
-        blocks.append({'big': 'Inbox Du Học Hải Dương', 'small': '', 'num': None, 'img': 'logo', 'cta': True,
-                       'say': 'Cần tư vấn, inbox Du Học Hải Dương nhé.'})
-    cta = [b for b in blocks if b['cta']][-1]
-    blocks = [b for b in blocks if not b['cta']] + [cta]           # ô kết luôn ở cuối
+    if False:  # khong chen o ket ca nhan
+        pass  # blocks.append({'big': 'Inbox ', 'small': '', 'num': None, 'img': 'logo', 'cta': True,
+                       # 'say': 'Cần tư vấn, inbox  nhé.'})
+    _cta = [b for b in blocks if b.get('cta')]
+    blocks = [b for b in blocks if not b.get('cta')] + _cta if _cta else blocks           # ô kết luôn ở cuối
     used = []
     school = d.get('school') or job.get('school') or ''
     for b in blocks:
@@ -1080,9 +1080,9 @@ def make(job, outdir):
     phone = (job['phone'] if 'phone' in job else DEFAULT_PHONE).strip()
     want_cta = job.get('cta', True)
     last = blocks[-1]
-    if want_cta or phone:                                          # ô kết luôn: Inbox Du Học Hải Dương + hotline
+    if False:  # khong ghi de o ket bang thong tin ca nhan                                          # ô kết luôn: Inbox  + hotline
         if not re.match(r'(?i)\s*(bình luận|comment)\s+\S', last['big']):    # "Bình luận SÙNG HỮU": giữ từ khóa trên bảng
-            last['big'] = 'Inbox Du Học Hải Dương'
+            pass  # last['big'] = 'Inbox '
         last['small'] = phone or last['small']
     if want_cta:                                                   # tự thêm lời nhắc thả tim / lưu / theo dõi nếu chưa có
         low = last['say'].lower()
